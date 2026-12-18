@@ -1,0 +1,18 @@
+{
+  "type": "image",
+  "source_file": "test_images_2.png",
+  "source_path": "D:\\porto\\vision_languange_model\\repo\\vlm-toolkit\\video_image_chat\\samples\\test_images_2.png",
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "created_at": "2026-12-16T11:55:43",
+  "updated_at": "2026-12-16T11:55:48",
+  "history": [
+    {
+      "role": "user",
+      "content": "Explain what you see"
+    },
+    {
+      "role": "assistant",
+      "content": "The image shows a person holding a smartphone with a Spider-Man-themed case. The background appears to be an indoor setting, possibly a room or a studio, with various objects and equipment visible. The person is wearing headphones and has a serious expression on their face. The lighting in the room is somewhat dim, and there is a noticeable amount of smoke or mist in the air."
+    }
+  ]
+}

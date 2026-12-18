@@ -1,0 +1,50 @@
+{
+  "type": "image",
+  "source_file": "test_images.jpg",
+  "source_path": "D:\\porto\\vision_languange_model\\repo\\vlm-toolkit\\video_image_chat\\samples\\test_images.jpg",
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "created_at": "2026-12-18T14:34:09",
+  "updated_at": "2026-12-18T14:55:07",
+  "history": [
+    {
+      "role": "user",
+      "content": "Explain what did you see?"
+    },
+    {
+      "role": "assistant",
+      "content": "The image shows a person standing behind a glass display case filled with multiple golden soccer balls. The person is wearing a dark suit and tie. The background appears to be a stadium or arena with rows of seats. The soccer balls are arranged in a row on the glass case, each representing a different Ballon d'Or award."
+    },
+    {
+      "role": "user",
+      "content": "how many golden balls on the images?"
+    },
+    {
+      "role": "assistant",
+      "content": "There are eight golden soccer balls in the image."
+    },
+    {
+      "role": "user",
+      "content": "what the person wear on the images?"
+    },
+    {
+      "role": "assistant",
+      "content": "The person is wearing a dark suit and tie."
+    },
+    {
+      "role": "user",
+      "content": "what the colour of the tie? and it's have a pattern?"
+    },
+    {
+      "role": "assistant",
+      "content": "The tie is light blue and has a subtle pattern."
+    },
+    {
+      "role": "user",
+      "content": "did the person have a beard or mustache?"
+    },
+    {
+      "role": "assistant",
+      "content": "Yes, the person has a beard."
+    }
+  ]
+}

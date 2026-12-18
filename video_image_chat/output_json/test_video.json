@@ -1,0 +1,73 @@
+{
+  "type": "video",
+  "source_file": "test_video.mp4",
+  "source_path": "D:\\porto\\vision_languange_model\\repo\\vlm-toolkit\\video_image_chat\\samples\\test_video.mp4",
+  "model": "Qwen/Qwen2.5-Omni-3B",
+  "created_at": "2026-12-18T18:58:28",
+  "updated_at": "2026-12-18T19:01:05",
+  "parts": [
+    [
+      0.0,
+      4.0
+    ],
+    [
+      3.4,
+      7.46
+    ]
+  ],
+  "notes": "[0:00-0:04]\nThe setting is a room with blue walls and some electrical cords hanging from the ceiling. There is a door in the background. A person wearing glasses and headphones is sitting in a chair. The person is holding a red phone case in their left hand and a black phone in their right hand. The person is talking and gesturing with both hands. There is no on - screen text.SAID: \"This is my phone.\"\n\n[0:03.4-0:07.5]\nThe setting is an indoor room with blue walls. There is a wooden staircase in the background. A man wearing glasses and headphones is sitting in a chair. He is holding up a black smartphone with a screen protector. The man has short dark hair and a beard. He is wearing a green t - shirt. There are some cables hanging from the ceiling. The man puts down the phone and looks at the camera. No other people or animals are visible. There is no on - screen text. Said: \"I just got this phone.\"",
+  "audio_notes": "",
+  "visual_notes": "[0:00-0:04]\nThe setting is a room with blue walls and some electrical cords hanging from the ceiling. There is a door in the background. A person wearing glasses and headphones is sitting in a chair. The person is holding a red phone case in their left hand and a black phone in their right hand. The person is talking and gesturing with both hands. There is no on - screen text.SAID: \"This is my phone.\"\n\n[0:03.4-0:07.5]\nThe setting is an indoor room with blue walls. There is a wooden staircase in the background. A man wearing glasses and headphones is sitting in a chair. He is holding up a black smartphone with a screen protector. The man has short dark hair and a beard. He is wearing a green t - shirt. There are some cables hanging from the ceiling. The man puts down the phone and looks at the camera. No other people or animals are visible. There is no on - screen text. Said: \"I just got this phone.\"",
+  "added_details": [
+    {
+      "question": "what the shape of it?",
+      "answer": "The phone is rectangular in shape. It has a black color.",
+      "where": [
+        "0:03.4-0:07.5"
+      ],
+      "time": "2026-12-18T19:00:52"
+    }
+  ],
+  "history": [
+    {
+      "role": "user",
+      "content": "Explain what did you see?"
+    },
+    {
+      "role": "assistant",
+      "content": "I saw a person in a room with blue walls and electrical cords hanging from the ceiling. They were wearing glasses and headphones, holding a red phone case in their left hand and a black phone in their right hand. They were talking and gesturing with both hands. There was a door in the background. Another scene showed a man in a green t - shirt and glasses, sitting in a chair with a wooden staircase in the background. He was holding a black smartphone with a screen protector and putting it down to look at the camera. No other people or animals were visible. There was no on - screen text."
+    },
+    {
+      "role": "user",
+      "content": "What brand of phone does that person have?"
+    },
+    {
+      "role": "assistant",
+      "content": "I watched the video again, but I could not see or hear that clearly enough to answer."
+    },
+    {
+      "role": "user",
+      "content": "did the person using glasses?"
+    },
+    {
+      "role": "assistant",
+      "content": "Yes, the person was wearing glasses."
+    },
+    {
+      "role": "user",
+      "content": "what the shape of it?"
+    },
+    {
+      "role": "assistant",
+      "content": "The phone is rectangular in shape. It has a black color."
+    },
+    {
+      "role": "user",
+      "content": "i mean the shape of the glasses"
+    },
+    {
+      "role": "assistant",
+      "content": "The glasses are rectangular in shape."
+    }
+  ]
+}
