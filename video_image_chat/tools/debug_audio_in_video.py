@@ -36,7 +36,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))
 
 import config  # noqa: E402
-from chat.session import CHUNK_NOTES_PREFIX, NOTES_PROMPT  # noqa: E402
+from chat.prompts import CHUNK_NOTES_PREFIX, NOTES_PROMPT  # noqa: E402
 from inputs.sources import fmt_time, resolve_path  # noqa: E402
 
 SYSTEM = (

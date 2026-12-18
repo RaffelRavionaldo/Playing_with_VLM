@@ -151,7 +151,7 @@ It uses that rate to line the sound up with the frames. A part sampled at anothe
 Set it to False if you get an error about the "fps" or "do_sample_frames" arguments.
 """
 
-VERIFY_ANSWERS = True
+VERIFY_ANSWERS = False
 """
 After an answer from the notes, a short YES/NO check asks the model whether the answer really gives what
 the question asks for. This catches off-topic answers (the phone's design when you asked for its brand)
@@ -175,7 +175,7 @@ model looks for the topic and does not simply repeat the claim. Costs one short 
 USE_AUDIO_IN_VIDEO = True
 """Also process the audio track of the video (speech and sounds), not only the frames."""
 
-AUDIO_SEPARATE = False
+AUDIO_SEPARATE = True
 """
 Only used when USE_AUDIO_IN_VIDEO = True.
 True  = the whole soundtrack is processed ONCE in its own audio-only pass (word-for-word transcript
@@ -212,7 +212,7 @@ in a wide photo need more: 1024 * 28 * 28 (about 900x900) is a good next step if
 # =============================================================================
 # webcam settings
 # =============================================================================
-WEBCAM_INTERVAL_SECONDS = 5
+WEBCAM_INTERVAL_SECONDS = 2
 """
 Pause between answers. The next frame is sent to the model this many seconds
 after the previous answer finished. Press "t" in the window to type a new question.
@@ -223,6 +223,8 @@ SAVE_WEBCAM_VIDEO = True
 
 WEBCAM_OUTPUT_PATH = "output_video/webcam_session.mp4"
 """Where the recording is written when SAVE_WEBCAM_VIDEO = True."""
+
+WEBCAM_MIN_BRIGHTNESS = 20
 
 # =============================================================================
 # generation

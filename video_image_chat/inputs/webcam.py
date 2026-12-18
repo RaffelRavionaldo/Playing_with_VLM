@@ -18,6 +18,9 @@ from pathlib import Path
 import cv2
 from PIL import Image
 
+from chat.prompts import IMAGE_SYSTEM_PROMPT
+from chat.text_utils import text_message
+
 WINDOW_NAME = "video_image_chat - webcam"
 FONT = cv2.FONT_HERSHEY_SIMPLEX
 
@@ -29,8 +32,10 @@ COLOR_INPUT = (0, 255, 0)
 MAX_QUESTION_LINES = 2
 MAX_ANSWER_LINES = 6
 
+READY_FRAMES = 5          # this many bright frames in a row = the camera is really on
 
-# text helpers
+
+# --------------------------------------------------------------------------- text helpers
 def to_ascii(text: str) -> str:
     """OpenCV's built-in font only draws ASCII, so drop accents and unsupported symbols."""
     text = " ".join(text.split())
@@ -91,7 +96,7 @@ def draw_overlay(frame, question, answer, status, typing, typing_buffer) -> None
         y += line_h
 
 
-# main loop
+# --------------------------------------------------------------------------- main loop
 class _State:
     """Data shared between the display loop and the inference thread."""
 
@@ -108,6 +113,7 @@ class _State:
 
 def _infer(model, state: _State, pil_image: Image.Image, question: str, max_pixels: int) -> None:
     messages = [
+        text_message("system", IMAGE_SYSTEM_PROMPT),
         {
             "role": "user",
             "content": [
@@ -140,6 +146,8 @@ def run_webcam(model, cfg, base_dir: Path) -> None:
     typing, buffer = False, ""
     cv2.namedWindow(WINDOW_NAME)
     print("Webcam started. Press 't' in the window to type a question, 'q' to quit.")
+    bright_streak = 0
+    min_brightness = getattr(cfg, "WEBCAM_MIN_BRIGHTNESS", 20)
 
     try:
         while True:
@@ -148,9 +156,15 @@ def run_webcam(model, cfg, base_dir: Path) -> None:
                 print("Webcam stopped sending frames.")
                 break
 
+            # Cameras often send black or half-exposed frames at start. The window is shown
+            # right away, but the model only starts once the picture is bright enough.
+            brightness = float(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY).mean())
+            bright_streak = bright_streak + 1 if brightness >= min_brightness else 0
+            camera_ready = bright_streak >= READY_FRAMES
+
             with state.lock:
                 due = state.force or (time.time() - state.last_finish >= cfg.WEBCAM_INTERVAL_SECONDS)
-                if not state.busy and due:
+                if not state.busy and due and camera_ready:
                     state.busy = True
                     state.force = False
                     start_question = state.question
@@ -171,6 +185,8 @@ def run_webcam(model, cfg, base_dir: Path) -> None:
                 busy, error = state.busy, state.error
             if error:
                 shown_answer, status = f"Error: {error}", ""
+            elif not camera_ready and not answer:
+                shown_answer, status = "", "waiting for the camera to turn on..."
             elif not fresh:
                 shown_answer, status = "", "thinking about the new question..." if busy else "waiting..."
             else:

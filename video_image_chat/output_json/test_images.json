@@ -3,8 +3,8 @@
   "source_file": "test_images.jpg",
   "source_path": "D:\\porto\\vision_languange_model\\repo\\vlm-toolkit\\video_image_chat\\samples\\test_images.jpg",
   "model": "Qwen/Qwen2.5-VL-3B-Instruct",
-  "created_at": "2026-12-18T14:34:09",
-  "updated_at": "2026-12-18T14:55:07",
+  "created_at": "2026-12-18T20:37:07",
+  "updated_at": "2026-12-18T20:37:39",
   "history": [
     {
       "role": "user",
@@ -21,30 +21,6 @@
     {
       "role": "assistant",
       "content": "There are eight golden soccer balls in the image."
-    },
-    {
-      "role": "user",
-      "content": "what the person wear on the images?"
-    },
-    {
-      "role": "assistant",
-      "content": "The person is wearing a dark suit and tie."
-    },
-    {
-      "role": "user",
-      "content": "what the colour of the tie? and it's have a pattern?"
-    },
-    {
-      "role": "assistant",
-      "content": "The tie is light blue and has a subtle pattern."
-    },
-    {
-      "role": "user",
-      "content": "did the person have a beard or mustache?"
-    },
-    {
-      "role": "assistant",
-      "content": "Yes, the person has a beard."
     }
   ]
 }
