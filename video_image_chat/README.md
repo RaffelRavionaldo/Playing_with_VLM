@@ -163,5 +163,9 @@ These are limits of small (3B) models on a laptop GPU, not bugs in the flow:
 - **Invented details.** The model can describe things that are not there (for example "the eyes are below the nose") and can give a confident answer to a question about something it cannot see. The checks in this project catch many misses, not all of them.
 - **Refusals about faces.** The image model is trained to be careful with photos of people. It may answer "I'm sorry, but I can't assist with that." to a question about a face and answer the same question when it is asked again. That comes from the model, not from this code. The system prompt asks it to describe visible features and never to identify anyone, and a plainly worded question ("describe the shape of the nose visible in the photo") also helps.
 - **Words like "it" and "that".** In a follow-up such as "what is the shape of it?" a 3B model may pick the wrong thing that "it" refers to. It tends to choose the object with the richest earlier description, not the most recent one. When the video is watched again, the last few question/answer pairs are given as context (`LOOK_CONTEXT_TURNS`), which fixes missing nouns ("how about the case?"), but not every pronoun. Naming the object ("what is the shape of the glasses?") is the reliable way.
+- **Typo** A typo can lead the answer from the models becomes wrong, for the example in the images input at samples/test_images, a same question with one of them have a typo lead the models to give wrong answer.
+
+![alt text](output_video/typo_at_images_input.png)
+
 - **Speech.** A word spoken only once can be misheard ("Poco" heard as "不过"). The audio-only pass is the most accurate; `/listen` shows the transcript.
 - **Speed.** Frames are expensive. Re-examining a part with `VIDEO_LOOK_FPS = 5`, `VIDEO_LOOK_MAX_FRAMES = 15` and 768-pixel frames took about 47 s per part on an 8 GB laptop GPU, while 8 frames at 2 fps took about 7 s.
