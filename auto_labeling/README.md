@@ -47,6 +47,7 @@ pip install --no-build-isolation "git+https://github.com/facebookresearch/sam2.g
 - On Windows, set `SAM2_BUILD_CUDA=0` first (`set SAM2_BUILD_CUDA=0` in cmd). This skips the optional CUDA extension, which only removes tiny holes and specks from masks; the results are almost the same. Meta recommends WSL on Windows; the annotation tool this mode is based on also ran on native Windows.
 - Do **not** use `pip install sam2` from PyPI: that package is not published by Meta.
 - You can download the sam weight on sam2 github repo by github first.
+- Before running the segmentation, go to config and change **SAM2_CHECKPOINT** and **SAM2_CONFIG** with your paths.
 
 Florence-2 uses the native transformers class (`florence-community/...` checkpoints), which needs `transformers >= 4.56`.
 

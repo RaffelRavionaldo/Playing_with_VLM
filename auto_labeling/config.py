@@ -79,13 +79,13 @@ SAM 2.1 weights, downloaded from the Hugging Face Hub on first use:
     facebook/sam2.1-hiera-tiny        fastest, least accurate
 """
 
-SAM2_CHECKPOINT = "D:/porto/vision_languange_model/repo/auto_labeling/sam2.1_hiera_large.pt"
+SAM2_CHECKPOINT = ""
 """
 Path to a local SAM 2.1 checkpoint (for example "sam2.1_hiera_large.pt"), for machines without
 Hugging Face access. When set, SAM2_MODEL is ignored and SAM2_CONFIG must match the checkpoint.
 """
 
-SAM2_CONFIG = f"D:/porto/vision_languange_model/repo/auto_labeling/sam_configs/sam2.1_hiera_l.yaml"
+SAM2_CONFIG = ""
 """
 Model config that belongs to SAM2_CHECKPOINT (used only when SAM2_CHECKPOINT is set):
     configs/sam2.1/sam2.1_hiera_l.yaml    large
