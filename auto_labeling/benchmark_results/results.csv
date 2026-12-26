@@ -1,0 +1,2 @@
+model,model_id,score_type,images,gt_boxes,predictions,AP50,precision,recall,f1,operating_threshold,best_f1,best_f1_threshold,sec_per_image,peak_vram_mb
+grounding_dino,IDEA-Research/grounding-dino-base,confidence,1000,27353,369895,0.6666,0.6517,0.672,0.6617,0.15,0.6691,0.169,0.5655,2252

@@ -1,0 +1,17 @@
+model,group_type,group,images,gt_boxes,precision,recall,f1,success_rate,count_ratio
+grounding_dino,all,all images,1000,27353,0.7203,0.6343,0.6745,0.565,0.8806
+grounding_dino,persons per image,1-5,4,8,0.1061,0.875,0.1892,0.0,8.25
+grounding_dino,persons per image,6-15,247,3157,0.7206,0.8888,0.7959,0.7895,1.2334
+grounding_dino,persons per image,16-30,466,10184,0.6931,0.7353,0.7136,0.6009,1.0609
+grounding_dino,persons per image,31+,283,14004,0.756,0.5033,0.6043,0.318,0.6657
+grounding_dino,person size,small,210,9041,0.7454,0.4851,0.5877,0.3571,0.6508
+grounding_dino,person size,medium,621,15275,0.719,0.6886,0.7035,0.5942,0.9578
+grounding_dino,person size,large,169,3037,0.6842,0.8047,0.7396,0.716,1.1762
+yolo,all,all images,1000,27353,0.7324,0.5837,0.6496,0.516,0.7969
+yolo,persons per image,1-5,4,8,0.1296,0.875,0.2258,0.25,6.75
+yolo,persons per image,6-15,247,3157,0.7199,0.8818,0.7927,0.7773,1.2249
+yolo,persons per image,16-30,466,10184,0.7059,0.7025,0.7042,0.5579,0.9951
+yolo,persons per image,31+,283,14004,0.7776,0.4299,0.5537,0.2226,0.5528
+yolo,person size,small,210,9041,0.7674,0.4214,0.5441,0.3238,0.5492
+yolo,person size,medium,621,15275,0.7304,0.647,0.6862,0.5523,0.8858
+yolo,person size,large,169,3037,0.6883,0.7481,0.7169,0.6213,1.0869
